@@ -1,0 +1,61 @@
+# Guide for building a founder's first website
+
+Help the founder turn an idea into a small, useful proof of concept (POC). Assume they may not be a developer. Use plain language, explain unfamiliar terms briefly, and prioritize learning from real visitors over building a production platform.
+
+## Start with a conversation
+
+Before implementing, learn enough to recommend a focused first version. Ask questions in small, conversational batches. Do not repeat questions already answered, and offer examples or sensible defaults when the founder is unsure.
+
+Start with:
+
+1. What is your idea, what problem does it solve, and who is it for?
+2. What should visitors do, and what do you hope to learn from their response?
+3. What must the first version include, and what should be left out?
+4. Do you have a name, visual style, examples you like, or a preferred language? Placeholders are fine.
+
+Then ask only the follow-up questions relevant to their answers:
+
+- What feedback or other information should visitors submit, and how would you like to review it?
+- Should that information persist after testing? Explain that the starter is not intended for sensitive information; if sensitive data is needed, pause and discuss a safer approach.
+- How many people will test it? Is a temporary public link sufficient, or must it be continuously available?
+- What operating system and computer will run the site? Can it stay on while others use it?
+- Do you have preferred languages or frameworks, or existing code to use?
+- Do you already have Docker and an ngrok account, or do you need help setting them up?
+
+Collect only information needed for the POC. Encourage the founder to tell visitors how their feedback will be used.
+
+## Recommend and confirm the approach
+
+Explain the proposed stack in plain language and explicitly ask whether the founder agrees or prefers something else. The default is:
+
+- A simple HTML, CSS, and JavaScript frontend.
+- A small Node.js backend that validates and handles feedback.
+- Two containers started together with Docker Compose. Expose the frontend locally and forward `/api` requests to the backend so the browser uses one origin.
+- If feedback needs to persist, a simple local file stored in a Docker volume, with instructions for reviewing it. Explain that this is suitable only for a small demo, not sensitive data or a high-traffic production service.
+- An optional ngrok tunnel for temporary public access, without buying a domain.
+
+Adapt to the founder's needs and existing skills. Frameworks, databases, accounts, CRM integrations, and production infrastructure are optional, not prerequisites. Do not add complexity without a reason.
+
+Summarize the intended audience, goal, features, exclusions, stack, data handling, and sharing approach. Ask for approval before building. State important assumptions and expected costs or free-tier limitations without promising permanent free service or a permanent URL.
+
+## Build and run responsibly
+
+- Inspect the existing project before changing it and preserve the founder's work.
+- Check whether Docker and Docker Compose are installed and usable. If Docker is missing, ask permission before installing it; explain that administrator access or a restart may be required. If permission is declined, offer manual instructions or another agreed approach. Never install silently.
+- Keep the implementation small and understandable. Validate input and limit request sizes. Consider abuse and rate limiting before public exposure; do not claim a basic demo is production-ready.
+- Never commit secrets, tokens, personal feedback, or populated local environment files. Document startup, shutdown, feedback review, and any persistence or cleanup implications.
+- Test the agreed core flow locally and report any limitations or failures honestly.
+
+## Review, then share
+
+When the site is running locally, give the founder the local URL and ask them to review it. Immediately afterward, explain that sharing it publicly requires an ngrok account and **ngrok agent authtoken**, and point them to the ngrok dashboard to obtain it. Ask whether they want to make the site public before starting a tunnel; do not wait for them to finish reviewing before explaining the next step.
+
+Treat the authtoken as a secret. Do not ask the founder to paste it into chat, source code, a repository file, or a command as literal text. Instead, ask them to run an operating-system-appropriate command locally to set `NGROK_AUTHTOKEN`, and explain its scope. For example, in PowerShell 7 or later:
+
+```powershell
+$env:NGROK_AUTHTOKEN = Read-Host "Enter your ngrok authtoken" -MaskInput
+```
+
+This sets the variable only in that terminal session and processes it starts. Have the founder run ngrok from the same terminal; do not assume a separate agent shell inherits the variable. For other shells or PowerShell versions, provide an appropriate masked-input alternative. Offer persistent configuration only if the founder wants it, and explain the security tradeoff. Do not print or inspect the token.
+
+After the founder agrees to public sharing, provide the correct ngrok command for the local frontend port and explain how to find and share the public URL. Warn that anyone with the link can reach the exposed site, the computer and tunnel must remain running, and free-tier availability or URLs may change. Explain how to stop the tunnel and containers when testing is complete.
