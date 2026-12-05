@@ -11,9 +11,9 @@ Welcome! This is the home for the projects and resources shared on our channel. 
 - **Startup validation:** Get feedback early before investing in a bigger solution.
 - **Automation:** Simplify repetitive work with practical tools and workflows.
 
-## Start building
+## Projects
 
-### [Build and share your first website](Sites/MainWebsite/)
+### [Build and share your first website](Sites/Initial/)
 
 Use an AI coding agent to plan a simple website, run it locally, and share it with testers—no domain required. The guide includes instructions for the agent and a quick start for you.
 
