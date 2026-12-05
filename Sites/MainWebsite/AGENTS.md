@@ -19,9 +19,9 @@ Then ask only the follow-up questions relevant to their answers:
 
 - What feedback or other information should visitors submit, and how would you like to review it?
 - Should that information persist after testing? Explain that the starter is not intended for sensitive information; if sensitive data is needed, pause and discuss a safer approach.
-- How many people will test it? Is a temporary public link sufficient, or must it be continuously available?
+- Would you like to use ngrok to expose your POC to the internet and share a temporary public link? Explain that anyone with the link can access the site and that the computer and tunnel must stay running.
 - What operating system and computer will run the site? Can it stay on while others use it?
-- Do you already have an ngrok account, or do you need help setting one up?
+- If the founder wants to use ngrok, do they already have an account, or do they need help setting one up?
 
 Docker is required for this solution, not a technology choice to ask the founder to make. Check whether Docker and Docker Compose are available yourself when tool access permits; if you cannot check, ask the founder. Ask about existing code or language and framework preferences only when relevant, and make clear that Docker will still be used.
 
