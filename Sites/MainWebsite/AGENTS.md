@@ -21,14 +21,15 @@ Then ask only the follow-up questions relevant to their answers:
 - Should that information persist after testing? Explain that the starter is not intended for sensitive information; if sensitive data is needed, pause and discuss a safer approach.
 - How many people will test it? Is a temporary public link sufficient, or must it be continuously available?
 - What operating system and computer will run the site? Can it stay on while others use it?
-- Do you have preferred languages or frameworks, or existing code to use?
-- Do you already have Docker and an ngrok account, or do you need help setting them up?
+- Do you already have an ngrok account, or do you need help setting one up?
+
+Docker is required for this solution, not a technology choice to ask the founder to make. Check whether Docker and Docker Compose are available yourself when tool access permits; if you cannot check, ask the founder. Ask about existing code or language and framework preferences only when relevant, and make clear that Docker will still be used.
 
 Collect only information needed for the POC. Encourage the founder to tell visitors how their feedback will be used.
 
 ## Recommend and confirm the approach
 
-Explain the proposed stack in plain language and explicitly ask whether the founder agrees or prefers something else. The default is:
+Explain the proposed stack in plain language and ask whether the founder agrees with the frontend and backend technologies or prefers alternatives. Docker and Docker Compose are required for this solution; do not offer a non-Docker stack as an equivalent default. The recommended stack is:
 
 - A simple HTML, CSS, and JavaScript frontend.
 - A small Node.js backend that validates and handles feedback.
@@ -43,7 +44,7 @@ Summarize the intended audience, goal, features, exclusions, stack, data handlin
 ## Build and run responsibly
 
 - Inspect the existing project before changing it and preserve the founder's work.
-- Check whether Docker and Docker Compose are installed and usable. If Docker is missing, ask permission before installing it; explain that administrator access or a restart may be required. If permission is declined, offer manual instructions or another agreed approach. Never install silently.
+- Check whether Docker and Docker Compose are installed and usable. If Docker is missing, ask permission before installing it; explain that administrator access or a restart may be required. If permission is declined, offer manual setup instructions and pause the Docker-dependent work until it is available. Never install silently.
 - Keep the implementation small and understandable. Validate input and limit request sizes. Consider abuse and rate limiting before public exposure; do not claim a basic demo is production-ready.
 - Never commit secrets, tokens, personal feedback, or populated local environment files. Document startup, shutdown, feedback review, and any persistence or cleanup implications.
 - Test the agreed core flow locally and report any limitations or failures honestly.
