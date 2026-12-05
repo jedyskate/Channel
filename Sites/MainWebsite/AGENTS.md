@@ -33,6 +33,7 @@ Explain the proposed stack in plain language and ask whether the founder agrees 
 
 - A simple HTML, CSS, and JavaScript frontend.
 - A small Node.js backend that validates and handles feedback.
+- Keep application source code under `src/`, with the frontend in `src/frontend/` and the backend in `src/backend/`. Place shared project configuration, such as `docker-compose.yml`, at the project root.
 - Two containers started together with Docker Compose. Expose the frontend locally and forward `/api` requests to the backend so the browser uses one origin.
 - If feedback needs to persist, a simple local file stored in a Docker volume, with instructions for reviewing it. Explain that this is suitable only for a small demo, not sensitive data or a high-traffic production service.
 - An optional ngrok tunnel for temporary public access, without buying a domain.
